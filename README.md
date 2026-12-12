@@ -1,8 +1,8 @@
-# PDIC — Personal Discord Cloud
+# PDIS — Personal Discord Cloud
 
 A lightweight, versioned file-storage CLI that uses Discord as its cloud storage backend.
 
-PDIC allows you to upload files, folders, ZIP archives, and TAR archives to a private Discord server, maintain version history, and download specific versions whenever needed.
+PDIS allows you to upload files, folders, ZIP archives, and TAR archives to a private Discord server, maintain version history, and download specific versions whenever needed.
 
 ## Features
 
@@ -17,7 +17,7 @@ PDIC allows you to upload files, folders, ZIP archives, and TAR archives to a pr
 - **Duplicate detection:** Skip unchanged files.
 - **Metadata restoration:** Rebuild the local index using Discord metadata.
 - **Local SQLite database:** Cache file and version information locally.
-- **Ignore rules:** Exclude unwanted files using `.pdicignore`.
+- **Ignore rules:** Exclude unwanted files using `.pdisignore`.
 
 ## Requirements
 
@@ -56,7 +56,7 @@ pkg install python git -y
 Clone the repository:
 
 ```bash
-git clone https://github.com/djkaif/pdic.git
+git clone https://github.com/djkaif/pdis.git
 ```
 
 Enter the project directory:
@@ -71,7 +71,7 @@ Install dependencies:
 pip install -r requirements.txt
 ```
 
-Install PDIC:
+Install PDIS:
 
 ```bash
 pip install -e .
@@ -80,13 +80,13 @@ pip install -e .
 Verify installation:
 
 ```bash
-pdic --help
+pdis --help
 ```
 
 
 ###  Acode
 
-You can edit and run PDIC using [Acode](https://acode.app/) with its built-in terminal or an external Termux terminal.
+You can edit and run PDIS using [Acode](https://acode.app/) with its built-in terminal or an external Termux terminal.
 
 1. Install **Acode** and **Termux**.
 2. Open Termux and install the required packages:
@@ -96,14 +96,14 @@ You can edit and run PDIC using [Acode](https://acode.app/) with its built-in te
    pkg install python git -y
    ```
 
-3. Clone the PDIC repository:
+3. Clone the PDIS repository:
 
    ```bash
-   git clone https://github.com/djkaif/pdic.git
+   git clone https://github.com/djkaif/pdis.git
    cd REPOSITORY
    ```
 
-4. Install PDIC:
+4. Install PDIS:
 
    ```bash
    pip install -r requirements.txt
@@ -113,13 +113,13 @@ You can edit and run PDIC using [Acode](https://acode.app/) with its built-in te
 5. Open the project folder in Acode:
    - Open Acode.
    - Select **Open Folder**.
-   - Navigate to the PDIC repository.
+   - Navigate to the PDIS repository.
    - Open the folder to edit the source files.
 
-6. Run PDIC from Termux:
+6. Run PDIS from Termux:
 
    ```bash
-   pdic --help
+   pdis --help
    ```
 
 
@@ -128,10 +128,10 @@ You can edit and run PDIC using [Acode](https://acode.app/) with its built-in te
 Run:
 
 ```bash
-pdic init
+pdis init
 ```
 
-PDIC will request:
+PDIS will request:
 
 ```text
 Discord bot token:
@@ -139,21 +139,21 @@ Storage channel ID:
 Metadata channel ID:
 ```
 
-After validating the credentials and channel access, PDIC saves the configuration locally.
+After validating the credentials and channel access, PDIS saves the configuration locally.
 
 You only need to initialize it once per device.
 
 ## Restoring Existing Storage
 
-To connect another device to an existing PDIC storage:
+To connect another device to an existing PDIS storage:
 
 ```bash
-pdic restore
+pdis restore
 ```
 
 Enter the same bot token, storage channel ID, and metadata channel ID.
 
-PDIC will scan the metadata channel and rebuild its local version index.
+PDIS will scan the metadata channel and rebuild its local version index.
 
 ## Commands and Usage
 
@@ -162,43 +162,43 @@ PDIC will scan the metadata channel and rebuild its local version index.
 Upload a single file:
 
 ```bash
-pdic upload main.py
+pdis upload main.py
 ```
 
 Upload a folder:
 
 ```bash
-pdic upload ./my-project
+pdis upload ./my-project
 ```
 
 Upload an archive:
 
 ```bash
-pdic upload backup.zip
+pdis upload backup.zip
 ```
 
 Upload with a comment and description:
 
 ```bash
-pdic upload ./my-project \
+pdis upload ./my-project \
     -m "Initial project backup" \
     -d "First complete version of the project"
 ```
 
-If you omit the comment or description, PDIC will prompt you for them.
+If you omit the comment or description, PDIS will prompt you for them.
 
 ### View Upload History
 
 View recent uploads:
 
 ```bash
-pdic log
+pdis log
 ```
 
 View the version history of a specific file:
 
 ```bash
-pdic log my-project/main.py
+pdis log my-project/main.py
 ```
 
 ### Download
@@ -206,25 +206,25 @@ pdic log my-project/main.py
 Download the latest version:
 
 ```bash
-pdic pull my-project/main.py
+pdis pull my-project/main.py
 ```
 
 Download a specific version:
 
 ```bash
-pdic pull my-project/main.py --version 2
+pdis pull my-project/main.py --version 2
 ```
 
 Specify a download destination:
 
 ```bash
-pdic pull my-project/main.py -o ./restored/main.py
+pdis pull my-project/main.py -o ./restored/main.py
 ```
 
 Download an entire remote folder:
 
 ```bash
-pdic pull my-project
+pdis pull my-project
 ```
 
 ### List Remote Files
@@ -232,13 +232,13 @@ pdic pull my-project
 List available remote files:
 
 ```bash
-pdic ls
+pdis ls
 ```
 
 List files under a particular directory:
 
 ```bash
-pdic ls my-project
+pdis ls my-project
 ```
 
 ### File Information
@@ -246,7 +246,7 @@ pdic ls my-project
 View file version information:
 
 ```bash
-pdic info my-project/main.py
+pdis info my-project/main.py
 ```
 
 ### Delete
@@ -254,13 +254,13 @@ pdic info my-project/main.py
 Mark the latest version as deleted:
 
 ```bash
-pdic delete my-project/main.py
+pdis delete my-project/main.py
 ```
 
 Delete a specific version:
 
 ```bash
-pdic delete my-project/main.py --version 2
+pdis delete my-project/main.py --version 2
 ```
 
 Deletion creates a metadata tombstone. It does not immediately remove the original Discord attachments.
@@ -270,7 +270,7 @@ Deletion creates a metadata tombstone. It does not immediately remove the origin
 Rebuild the local index from Discord:
 
 ```bash
-pdic resync
+pdis resync
 ```
 
 ### Configuration
@@ -278,12 +278,12 @@ pdic resync
 View the current configuration status:
 
 ```bash
-pdic config
+pdis config
 ```
 
 ## Chunking System
 
-PDIC automatically divides files larger than 15 MiB into 14 MiB chunks.
+PDIS automatically divides files larger than 15 MiB into 14 MiB chunks.
 
 For example:
 
@@ -310,11 +310,11 @@ The metadata manifest tracks:
 - Upload timestamp
 - Comment and description
 
-During downloads, PDIC retrieves the chunks in order, reconstructs the original file, and verifies its integrity.
+During downloads, PDIS retrieves the chunks in order, reconstructs the original file, and verifies its integrity.
 
 ## Ignore Files
 
-Create a `.pdicignore` file inside your project directory to exclude unwanted files.
+Create a `.pdisignore` file inside your project directory to exclude unwanted files.
 
 Example:
 
@@ -330,7 +330,7 @@ Files matching these patterns are skipped during folder uploads.
 
 ## Storage Architecture
 
-PDIC uses two Discord channels:
+PDIS uses two Discord channels:
 
 **Storage Channel**
 
@@ -340,11 +340,11 @@ Contains uploaded files and their chunks as Discord attachments.
 
 Contains JSON manifests describing uploaded files, versions, comments, descriptions, and chunk references.
 
-The local SQLite database is a cache that can be reconstructed using `pdic restore` or `pdic resync`.
+The local SQLite database is a cache that can be reconstructed using `pdis restore` or `pdis resync`.
 
 ## Important Notes
 
-- PDIC is an upload-oriented backup and versioning tool, not a bidirectional synchronization system.
+- PDIS is an upload-oriented backup and versioning tool, not a bidirectional synchronization system.
 - Every modified upload creates a new version.
 - Unchanged files are skipped.
 - Historical versions remain available unless explicitly marked deleted.

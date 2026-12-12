@@ -26,11 +26,11 @@ API = "https://discord.com/api/v10"
 CHUNK_THRESHOLD = 15 * 1024 * 1024
 CHUNK_SIZE = 14 * 1024 * 1024
 
-META_MARKER = "PDIC_MANIFEST"
-DELETE_MARKER = "PDIC_DELETE"
+META_MARKER = "PDIS_MANIFEST"
+DELETE_MARKER = "PDIS_DELETE"
 
-CONFIG_DIR = Path(user_config_dir("pdic", appauthor=False))
-DATA_DIR = Path(user_data_dir("pdic", appauthor=False))
+CONFIG_DIR = Path(user_config_dir("pdis", appauthor=False))
+DATA_DIR = Path(user_data_dir("pdis", appauthor=False))
 
 CONFIG_FILE = CONFIG_DIR / "config.json"
 DB_FILE = DATA_DIR / "index.sqlite3"
@@ -90,7 +90,7 @@ def get_files(source):
     if not source.is_dir():
         raise ValueError("Invalid source.")
 
-    ignore_file = source / ".pdicignore"
+    ignore_file = source / ".pdisignore"
 
     patterns = []
 
@@ -268,7 +268,7 @@ def save_config(token, storage, metadata):
 
 def load_config():
     if not CONFIG_FILE.exists():
-        raise RuntimeError("Run pdic init or pdic restore first.")
+        raise RuntimeError("Run pdis init or pdis restore first.")
 
     config = json.loads(CONFIG_FILE.read_text())
 
@@ -279,7 +279,7 @@ def load_config():
     )
 
     if any(not config.get(k) for k in required):
-        raise RuntimeError("Invalid configuration. Run pdic restore.")
+        raise RuntimeError("Invalid configuration. Run pdis restore.")
 
     return config
 
@@ -302,7 +302,7 @@ class Discord:
             ),
             headers={
                 "Authorization": f"Bot {self.token}",
-                "User-Agent": "PDIC/1.0"
+                "User-Agent": "PDIS/1.0"
             }
         )
 
@@ -471,7 +471,7 @@ def split_file(path):
 
 
 def create_chunk(source, start, end):
-    fd, name = tempfile.mkstemp(prefix="pdic-")
+    fd, name = tempfile.mkstemp(prefix="pdis-")
 
     os.close(fd)
 
@@ -609,7 +609,7 @@ async def upload(config, source, comment, description):
                     chunk_hash = sha256(chunk_file)
 
                     marker = (
-                        f"PDIC_DATA:{transaction}:"
+                        f"PDIS_DATA:{transaction}:"
                         f"{remote}:v{version}:"
                         f"{index}/{len(ranges)}"
                     )
@@ -688,7 +688,7 @@ async def download_record(client, config, record, destination):
     destination.parent.mkdir(parents=True, exist_ok=True)
 
     fd, temp_name = tempfile.mkstemp(
-        prefix="pdic-download-",
+        prefix="pdis-download-",
         dir=destination.parent
     )
 
@@ -719,7 +719,7 @@ async def download_record(client, config, record, destination):
                         f"Missing attachment: chunk {chunk['index']}"
                     )
 
-                fd, chunk_name = tempfile.mkstemp(prefix="pdic-part-")
+                fd, chunk_name = tempfile.mkstemp(prefix="pdis-part-")
                 os.close(fd)
 
                 chunk_temp = Path(chunk_name)
@@ -950,7 +950,7 @@ def show_info(path):
 # =========================================================
 
 async def setup(mode):
-    print(f"\nPDIC {mode.upper()}\n")
+    print(f"\nPDIS {mode.upper()}\n")
 
     token = getpass.getpass("Discord bot token: ").strip()
     storage = input("Storage channel ID: ").strip()
@@ -992,7 +992,7 @@ async def resync(config):
 
 def main():
     parser = argparse.ArgumentParser(
-        prog="pdic",
+        prog="pdis",
         description="Personal Discord Cloud"
     )
 
@@ -1039,7 +1039,7 @@ def main():
         if args.command == "config":
             cfg = load_config()
 
-            print("PDIC configured")
+            print("PDIS configured")
             print("Token: saved")
             print("Storage:", cfg["storage_channel_id"])
             print("Metadata:", cfg["metadata_channel_id"])
@@ -1096,7 +1096,7 @@ def main():
         sys.exit(130)
 
     except Exception as error:
-        print(f"\nPDIC error: {error}", file=sys.stderr)
+        print(f"\nPDIS error: {error}", file=sys.stderr)
         sys.exit(1)
 
 

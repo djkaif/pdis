@@ -1,5 +1,5 @@
 
-name: Publish PDIC to PyPI
+name: Publish PDIS to PyPI
 
 on:
   release:
@@ -44,7 +44,7 @@ jobs:
 
     environment:
       name: pypi
-      url: https://pypi.org/p/pdic-cloud
+      url: https://pypi.org/p/pdis-cloud
 
     permissions:
       id-token: write
