@@ -1,12 +1,13 @@
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "pdic"
+name = "pdic-cloud"
 version = "1.0.0"
 description = "Personal Discord Cloud CLI"
+readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
     "aiohttp>=3.9.0",
@@ -15,3 +16,6 @@ dependencies = [
 
 [project.scripts]
 pdic = "pdic:main"
+
+[tool.setuptools]
+py-modules = ["pdic"]
