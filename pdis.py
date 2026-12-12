@@ -225,6 +225,44 @@ def replace_records(items):
     db.close()
 
 
+
+def save_record(record):
+    db = database()
+
+    db.execute("""
+        INSERT OR REPLACE INTO versions (
+            record_id,
+            path,
+            version,
+            transaction_id,
+            comment,
+            description,
+            uploaded_at,
+            size,
+            sha256,
+            chunks,
+            deleted
+        )
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    """, (
+        record["record_id"],
+        record["path"],
+        record["version"],
+        record["transaction_id"],
+        record["comment"],
+        record["description"],
+        record["uploaded_at"],
+        record["size"],
+        record["sha256"],
+        json.dumps(record["chunks"]),
+        int(record.get("deleted", False))
+    ))
+
+    db.commit()
+    db.close()
+
+
+
 def next_version(path):
     history = records(path)
 
