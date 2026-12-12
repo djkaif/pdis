@@ -44,7 +44,7 @@ jobs:
 
     environment:
       name: pypi
-      url: https://pypi.org/p/pdis-cloud
+      url: https://pypi.org/p/pdis
 
     permissions:
       id-token: write
